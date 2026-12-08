@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "events": [
+    {
+      "id": "event-1",
+      "observed_at": "2026-01-01T00:00:00+00:00",
+      "project": "book",
+      "agent": "writer",
+      "client": "test",
+      "client_version": "1",
+      "model_id": "example/model",
+      "model_revision": "r1",
+      "route_id": "subscription",
+      "settings_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "task_class": "complex",
+      "profile": "fiction",
+      "outcome": "accepted",
+      "calls": 2,
+      "revisions": 1,
+      "usage": {
+        "week": {
+          "unit": "credits",
+          "value": 10
+        }
+      },
+      "evidence": [
+        "observation-1"
+      ]
+    }
+  ]
+}

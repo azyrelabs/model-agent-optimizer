@@ -1,0 +1,60 @@
+{
+  "note": "Только образцы структуры. Не использовать как доказательство совместимости или согласие. Заменить все условные данные и получить разрешение отдельно.",
+  "requests": [
+    {
+      "profile": "continue-yaml",
+      "path": ".continue/config.yaml",
+      "agent": "reviewer",
+      "settings": {
+        "model": "example-model"
+      },
+      "expected_sha256": "EXAMPLE_ONLY_REPLACE_WITH_ACTUAL_SHA256",
+      "backup_consent": false,
+      "compatibility": {
+        "client_version": "EXAMPLE_ONLY",
+        "checked_at": "2026-12-03T00:00:00Z",
+        "model_access_confirmed": true,
+        "precedence_checked": true,
+        "final_tuple_checked": true,
+        "shared_roles_checked": true,
+        "source_url": "https://docs.continue.dev/reference",
+        "model": "example-model",
+        "provider": "ollama",
+        "allowed_values": {
+          "model": [
+            "example-model"
+          ]
+        }
+      }
+    },
+    {
+      "profile": "cline-sdk",
+      "path": ".cline/agents/reviewer.yml",
+      "agent": "reviewer",
+      "settings": {
+        "model": "example-model",
+        "provider": "example-provider"
+      },
+      "expected_sha256": "EXAMPLE_ONLY_REPLACE_WITH_ACTUAL_SHA256",
+      "backup_consent": false,
+      "compatibility": {
+        "client_version": "EXAMPLE_ONLY",
+        "checked_at": "2026-12-03T00:00:00Z",
+        "model_access_confirmed": true,
+        "precedence_checked": true,
+        "final_tuple_checked": true,
+        "source_url": "https://github.com/cline/sdk-skill/blob/main/skill/cline-sdk/references/multi-agent/REFERENCE.md",
+        "model": "example-model",
+        "provider": "example-provider",
+        "allowed_values": {
+          "model": [
+            "example-model"
+          ],
+          "provider": [
+            "example-provider"
+          ]
+        }
+      }
+    }
+  ]
+}

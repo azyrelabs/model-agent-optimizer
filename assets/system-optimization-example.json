@@ -1,0 +1,272 @@
+{
+  "schema_version": 1,
+  "notes": "Синтетический пример. Названия и цифры условны, не реальные оценки и не подтверждение доступа.",
+  "agents": [
+    {
+      "id": "writer",
+      "weight": 3,
+      "baseline": "writer-basic",
+      "min_fit": 65,
+      "min_reliability": 65,
+      "candidates": [
+        {
+          "id": "writer-basic",
+          "model_id": "example/writer-basic",
+          "route_id": "example-subscription",
+          "settings": {
+            "effort": "medium"
+          },
+          "access_confirmed": true,
+          "compatible": true,
+          "critical_pass": true,
+          "fit": {
+            "low": 74,
+            "high": 81
+          },
+          "reliability": {
+            "low": 73,
+            "high": 80
+          },
+          "usage_per_call": {
+            "api_week": {
+              "low": 0,
+              "high": 0
+            },
+            "subscription_week": {
+              "low": 700,
+              "high": 900
+            },
+            "subscription_5h": {
+              "low": 700,
+              "high": 900
+            }
+          },
+          "evidence": [
+            "synthetic-writer-basic"
+          ]
+        },
+        {
+          "id": "writer-strong",
+          "model_id": "example/writer-strong",
+          "route_id": "example-api",
+          "settings": {
+            "effort": "high"
+          },
+          "access_confirmed": true,
+          "compatible": true,
+          "critical_pass": true,
+          "fit": {
+            "low": 92,
+            "high": 96
+          },
+          "reliability": {
+            "low": 90,
+            "high": 95
+          },
+          "usage_per_call": {
+            "api_week": {
+              "low": 0.7,
+              "high": 1
+            },
+            "subscription_week": {
+              "low": 0,
+              "high": 0
+            },
+            "subscription_5h": {
+              "low": 0,
+              "high": 0
+            }
+          },
+          "evidence": [
+            "synthetic-writer-strong"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "editor",
+      "weight": 2,
+      "baseline": "editor-basic",
+      "min_fit": 70,
+      "min_reliability": 70,
+      "candidates": [
+        {
+          "id": "editor-basic",
+          "model_id": "example/editor-basic",
+          "route_id": "example-subscription",
+          "settings": {
+            "effort": "medium"
+          },
+          "access_confirmed": true,
+          "compatible": true,
+          "critical_pass": true,
+          "fit": {
+            "low": 78,
+            "high": 85
+          },
+          "reliability": {
+            "low": 78,
+            "high": 84
+          },
+          "usage_per_call": {
+            "api_week": {
+              "low": 0,
+              "high": 0
+            },
+            "subscription_week": {
+              "low": 400,
+              "high": 500
+            },
+            "subscription_5h": {
+              "low": 400,
+              "high": 500
+            }
+          },
+          "evidence": [
+            "synthetic-editor-basic"
+          ]
+        },
+        {
+          "id": "editor-strong",
+          "model_id": "example/editor-strong",
+          "route_id": "example-api",
+          "settings": {
+            "effort": "high"
+          },
+          "access_confirmed": true,
+          "compatible": true,
+          "critical_pass": true,
+          "fit": {
+            "low": 92,
+            "high": 96
+          },
+          "reliability": {
+            "low": 92,
+            "high": 95
+          },
+          "usage_per_call": {
+            "api_week": {
+              "low": 0.4,
+              "high": 0.6
+            },
+            "subscription_week": {
+              "low": 0,
+              "high": 0
+            },
+            "subscription_5h": {
+              "low": 0,
+              "high": 0
+            }
+          },
+          "evidence": [
+            "synthetic-editor-strong"
+          ]
+        }
+      ]
+    }
+  ],
+  "pools": [
+    {
+      "id": "api_week",
+      "window": "week",
+      "unit": "USD",
+      "limits": {
+        "normal": 90,
+        "peak": 90
+      },
+      "reserve": 0.1,
+      "weight": 10,
+      "evidence": [
+        "synthetic-budget"
+      ]
+    },
+    {
+      "id": "subscription_week",
+      "window": "week",
+      "unit": "quota_units",
+      "limits": {
+        "normal": 90000,
+        "peak": 90000
+      },
+      "reserve": 0.1,
+      "weight": 1,
+      "evidence": [
+        "synthetic-budget"
+      ]
+    },
+    {
+      "id": "subscription_5h",
+      "window": "five_hours",
+      "unit": "quota_units",
+      "limits": {
+        "normal": 19000,
+        "peak": 19000
+      },
+      "reserve": 0.1,
+      "weight": 1,
+      "evidence": [
+        "synthetic-budget"
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "normal",
+      "roots_by_window": {
+        "week": {
+          "writer": 30
+        },
+        "five_hours": {
+          "writer": 5
+        }
+      },
+      "edges": [
+        {
+          "caller": "writer",
+          "callee": "editor",
+          "calls_per_call": 1
+        },
+        {
+          "caller": "editor",
+          "callee": "writer",
+          "calls_per_call": 0.35,
+          "by_candidate": {
+            "editor-strong": 0.15
+          }
+        }
+      ],
+      "evidence": [
+        "synthetic-workload"
+      ]
+    },
+    {
+      "id": "peak",
+      "roots_by_window": {
+        "week": {
+          "writer": 45
+        },
+        "five_hours": {
+          "writer": 10
+        }
+      },
+      "edges": [
+        {
+          "caller": "writer",
+          "callee": "editor",
+          "calls_per_call": 1
+        },
+        {
+          "caller": "editor",
+          "callee": "writer",
+          "calls_per_call": 0.35,
+          "by_candidate": {
+            "editor-strong": 0.15
+          }
+        }
+      ],
+      "evidence": [
+        "synthetic-workload"
+      ]
+    }
+  ]
+}

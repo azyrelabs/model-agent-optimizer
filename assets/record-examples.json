@@ -1,0 +1,9 @@
+{
+  "note": "Только иллюстративные данные; замените заглушки проверенными сведениями. Каждый пример верхнего уровня — отдельный входной файл, а не рабочее состояние проекта.",
+  "preferences": {"speed_weight":0,"task_fit_weight":50,"reliability_weight":30,"resource_weight":20,"monthly_budget_usd":100,"paid_inference_allowed":false},
+  "resources": {"checked_at":"2026-01-01T00:00:00Z","provider_alias":"example","access_type":"subscription","model_ids":[],"entitlement_status":"unknown"},
+  "research": {"source_url":"https://example.org/benchmark","model_id":"example-model","checked_at":"2026-01-01T00:00:00Z","claim":"Условное утверждение, не доказательство","evidence_type":"UNKNOWN","ttl_days":30,"effort":"unknown"},
+  "workload": {"rows":[{"agent":"writer","scenario":"base","pool":"example-account","window":"week","unit":"output tokens","calls":10,"units_per_call":null}]},
+  "benchmark": {"runs":[{"candidate_id":"baseline","task_id":"test-1","repetition":1,"passed":true,"cost_usd":null},{"candidate_id":"alternative","task_id":"test-1","repetition":1,"passed":false,"cost_usd":null}]},
+  "patch": {"path":"example.json","expected_sha256":"REPLACE_WITH_EXACT_SHA256","edits":[{"path":"/agents/writer/model","value":"verified-model-id"}]}
+}

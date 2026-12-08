@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "baseline_id": "baseline",
+  "repetitions": 2,
+  "estimated_budget_usd": 0,
+  "retain_outputs": false,
+  "seed": 42,
+  "candidates": [
+    {
+      "id": "baseline",
+      "provider": "local-openai",
+      "route_id": "local-example",
+      "model": "replace-baseline",
+      "max_output_tokens": 1024,
+      "parameters": {},
+      "compatibility_evidence": "Заменить на подтверждение установленной модели и параметров; пример не является доказательством.",
+      "estimated_max_call_usd": 0
+    },
+    {
+      "id": "candidate",
+      "provider": "local-openai",
+      "route_id": "local-example",
+      "model": "replace-candidate",
+      "max_output_tokens": 1024,
+      "parameters": {},
+      "compatibility_evidence": "Заменить на подтверждение установленной модели и параметров; пример не является доказательством.",
+      "estimated_max_call_usd": 0
+    }
+  ],
+  "cases": [
+    {
+      "id": "ru-doc-example",
+      "language": "ru",
+      "prompt": "Документируй функцию def twice(x: int) -> int: return x * 2. Не выдумывай исключения или ограничения.",
+      "criteria": [
+        "язык",
+        "точность"
+      ],
+      "critical_checks": [
+        "нет выдуманных фактов"
+      ]
+    }
+  ]
+}

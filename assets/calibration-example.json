@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "profile": "fiction",
+  "baseline_weights": {
+    "voice": 30,
+    "accuracy": 70
+  },
+  "pairs": [
+    {
+      "id": "p0",
+      "split": "train",
+      "left": {
+        "voice": 95,
+        "accuracy": 45
+      },
+      "right": {
+        "voice": 65,
+        "accuracy": 80
+      },
+      "preference": "left"
+    },
+    {
+      "id": "p1",
+      "split": "train",
+      "left": {
+        "voice": 94,
+        "accuracy": 46
+      },
+      "right": {
+        "voice": 65,
+        "accuracy": 80
+      },
+      "preference": "left"
+    },
+    {
+      "id": "p2",
+      "split": "train",
+      "left": {
+        "voice": 93,
+        "accuracy": 47
+      },
+      "right": {
+        "voice": 65,
+        "accuracy": 80
+      },
+      "preference": "left"
+    },
+    {
+      "id": "p3",
+      "split": "train",
+      "left": {
+        "voice": 92,
+        "accuracy": 48
+      },
+      "right": {
+        "voice": 65,
+        "accuracy": 80
+      },
+      "preference": "left"
+    },
+    {
+      "id": "p4",
+      "split": "train",
+      "left": {
+        "voice": 91,
+        "accuracy": 49
+      },
+      "right": {
+        "voice": 65,
+        "accuracy": 80
+      },
+      "preference": "left"
+    },
+    {
+      "id": "p5",
+      "split": "holdout",
+      "left": {
+        "voice": 90,
+        "accuracy": 50
+      },
+      "right": {
+        "voice": 65,
+        "accuracy": 80
+      },
+      "preference": "left"
+    },
+    {
+      "id": "p6",
+      "split": "holdout",
+      "left": {
+        "voice": 89,
+        "accuracy": 51
+      },
+      "right": {
+        "voice": 65,
+        "accuracy": 80
+      },
+      "preference": "left"
+    },
+    {
+      "id": "p7",
+      "split": "holdout",
+      "left": {
+        "voice": 88,
+        "accuracy": 52
+      },
+      "right": {
+        "voice": 65,
+        "accuracy": 80
+      },
+      "preference": "left"
+    }
+  ]
+}

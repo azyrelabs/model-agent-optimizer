@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "system_plan_id": "d3f8596d3764e8266d48be2fe0d4781535eeeb1539492d9f50f06c76b2f5b2b7",
+  "rules": {
+    "editor": {
+      "simple": {
+        "candidates": [
+          "editor-basic",
+          "editor-strong"
+        ],
+        "evidence": [
+          "test-evidence"
+        ]
+      },
+      "standard": {
+        "candidates": [
+          "editor-basic",
+          "editor-strong"
+        ],
+        "evidence": [
+          "test-evidence"
+        ]
+      },
+      "complex": {
+        "candidates": [
+          "editor-basic",
+          "editor-strong"
+        ],
+        "evidence": [
+          "test-evidence"
+        ]
+      }
+    },
+    "writer": {
+      "simple": {
+        "candidates": [
+          "writer-basic",
+          "writer-strong"
+        ],
+        "evidence": [
+          "test-evidence"
+        ]
+      },
+      "standard": {
+        "candidates": [
+          "writer-basic",
+          "writer-strong"
+        ],
+        "evidence": [
+          "test-evidence"
+        ]
+      },
+      "complex": {
+        "candidates": [
+          "writer-strong",
+          "writer-basic"
+        ],
+        "evidence": [
+          "test-evidence"
+        ]
+      }
+    }
+  }
+}
